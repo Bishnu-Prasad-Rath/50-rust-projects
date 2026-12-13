@@ -1,0 +1,8 @@
+# Rust build output (all projects)
+**/target/
+
+# Rustfmt backups
+**/*.rs.bk
+
+# Windows debug files
+*.pdb
