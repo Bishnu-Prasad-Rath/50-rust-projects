@@ -1,11 +1,11 @@
 extern crate flate2;
 
-use flate2::write::GzEncoder;
-use flate2::Compression;
-use std::env::args;
-use std::fs::File;
-use std::io::copy;
-use std::io::BufReader;
+use flate2::write::GzEncoder; // This is for gzip format of the file
+use flate2::Compression; // It will decide the level of compression of the file which is already in default level
+use std::env::args; // It will only accept three file and for the first input which is the arg(0) it will be the program that we will execute
+use std::fs::File; // File is used for creating file
+use std::io::copy; // It will copy the no. of bytes and it will give the bytes to the encoder which will further compress the no. of bytes
+use std::io::BufReader; // Used for reading the input
 use std::time::Instant;
 
 fn main() {
