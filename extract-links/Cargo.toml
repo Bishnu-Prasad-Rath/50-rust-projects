@@ -1,0 +1,10 @@
+[package]
+name = "extract-links"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+reqwest = "0.11.12"
+tokio = { version = "1.54.0", features = [ "full" ] }
+select = "0.6.1"
