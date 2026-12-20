@@ -3,7 +3,15 @@
 
 # Rustfmt backups
 **/*.rs.bk
+.aegis
+
 
 # Windows debug files
 *.pdbsubstrate/**/target/
 substrate/**/node_modules/
+
+# Solana / Anchor build artifacts
+solana/**/target/
+solana/**/test-ledger/
+solana/**/node_modules/
+solana/**/.anchor/
