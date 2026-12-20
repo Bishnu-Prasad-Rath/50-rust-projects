@@ -1,29 +1,30 @@
-import * as anchor from "@anchor-lang/core";
-import { Program } from "@anchor-lang/core";
-import { SampleProject } from "../target/types/sample_project";
+const anchor = require("@anchor-lang/core");
 
-describe("sample-project", () => {
-  // Configure the client to use the local cluster.
-  anchor.setProvider(anchor.AnchorProvider.env());
+const main = async () => {
+  console.log("Starting test");
 
-  const program = anchor.workspace.sampleProject as Program<SampleProject>;
+  // local() avoids the ANCHOR_PROVIDER_URL error
+  const provider = anchor.AnchorProvider.local();
+  anchor.setProvider(provider);
 
-  it("Initializes and increments a counter", async () => {
-    const [counter] = anchor.web3.PublicKey.findProgramAddressSync(
-      [Buffer.from("counter")],
-      program.programId
-    );
+  // Use your actual program workspace name from Anchor.toml
+  const program = anchor.workspace.sampleProject;
+// or anchor.workspace.sampleProject depending on Anchor 1.x key casing
 
-    const initializeTx = await program.methods
-      .initialize()
-      .accountsPartial({ counter })
-      .rpc();
-    console.log("Initialize transaction signature", initializeTx);
+  // Anchor 1.x syntax (rpc.xxx is removed)
+  const tx = await program.methods.testFunction().rpc();
 
-    const incrementTx = await program.methods
-      .increment()
-      .accountsPartial({ counter })
-      .rpc();
-    console.log("Increment transaction signature", incrementTx);
-  });
-});
+  console.log("Your transaction signature : ", tx);
+};
+
+const runMain = async () => {
+  try {
+    await main();
+    process.exit(0);
+  } catch (error) {
+    console.error(error);
+    process.exit(1);
+  }
+};
+
+runMain();
