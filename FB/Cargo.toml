@@ -1,0 +1,10 @@
+[package]
+name = "FB"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+firebase-rs = "2.2.2"
+serde = "1.0.230"
+serde_json = "1.0"
+tokio = { version = "1.55.0", features = [ "full" ] }
